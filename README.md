@@ -4,7 +4,7 @@
 
 Examples for the [okdata](https://okdata.online/?src=gh-amazon-api) Amazon API: 4 live endpoints behind one API key, pay per call from $0.006. No Amazon login, no cookies and no browser, so there is no account to get blocked.
 
-[Sign up free ($0.10 of trial credit)](https://okdata.online/signup/?src=gh-amazon-api) · [All Amazon endpoints](https://okdata.online/apis/amazon/?src=gh-amazon-api) · [Use it from Claude, Cursor or any MCP client](https://okdata.online/mcp/?src=gh-amazon-api)
+[Sign up free (free trial: up to 333 calls)](https://okdata.online/signup/?src=gh-amazon-api) · [All Amazon endpoints](https://okdata.online/apis/amazon/?src=gh-amazon-api) · [Use it from Claude, Cursor or any MCP client](https://okdata.online/mcp/?src=gh-amazon-api)
 
 ## Endpoints
 
@@ -60,7 +60,7 @@ Then ask in plain words, for example "Amazon product search: portable espresso m
 
 **Do I need a Amazon account?** No. The data is public content, fetched on the server; your own account is never involved.
 
-**How is it billed?** Each endpoint has its own price, listed above for one call; endpoints billed per item count what comes back. New accounts get $0.10 to try; after that, top-ups start at $10 and never expire, with no subscription. Pricing: https://okdata.online/pricing/?src=gh-amazon-api · Billing details: https://okdata.online/docs/billing/?src=gh-amazon-api
+**How is it billed?** Each endpoint has its own price, listed above for one call; endpoints billed per item count what comes back. New accounts get a free trial of up to 333 calls; after that, top-ups start at $10 and never expire, with no subscription. Pricing: https://okdata.online/pricing/?src=gh-amazon-api · Billing details: https://okdata.online/docs/billing/?src=gh-amazon-api
 
 **Can I page through results?** Each page of a list is one call: pass `page.next_cursor` back as `cursor` for the next one. A cursor stays valid for 24 hours.
 
