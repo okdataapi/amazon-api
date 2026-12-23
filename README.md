@@ -2,7 +2,7 @@
 
 **Amazon product data API · Amazon product search · Amazon product details · Amazon reviews · Amazon Best Sellers.**
 
-Examples for the [okdata](https://okdata.online/?src=gh-amazon-api) Amazon API: 9 live endpoints behind one API key, pay per call from $0.016. No Amazon login, no cookies and no browser, so there is no account to get blocked.
+Examples for the [okdata](https://okdata.online/?src=gh-amazon-api) Amazon API: 13 live endpoints behind one API key, pay per call from $0.0035. No Amazon login, no cookies and no browser, so there is no account to get blocked.
 
 [Sign up free ($0.20 of trial credit)](https://okdata.online/signup/?src=gh-amazon-api) · [All Amazon endpoints](https://okdata.online/apis/amazon/?src=gh-amazon-api) · [Use it from Claude, Cursor or any MCP client](https://okdata.online/mcp/?src=gh-amazon-api)
 
@@ -19,6 +19,10 @@ Examples for the [okdata](https://okdata.online/?src=gh-amazon-api) Amazon API: 
 | [Amazon seller products](https://okdata.online/apis/amazon/sellers/products/list/?src=gh-amazon-api) | The products a third-party seller lists on amazon.com, about 16 a page: title, price, rating, review count, picture and badges; ext has the "bought in past month" label. The seller ID comes from amazon.products.offers.list or seller= in a seller page link. | $0.022 a call | `GET /v1/amazon/sellers/products/list` |
 | [Amazon product stock](https://okdata.online/apis/amazon/products/stock/get/?src=gh-amazon-api) | How many units of a product Amazon will sell now, read from the cart: stock is the exact count when Amazon shows it; when a purchase limit caps it, stock is null and ext.stock_at_least gives the floor (and ext.purchase_limit the cap). Any of the 21 Amazon stores by link. | $0.016 a call | `GET /v1/amazon/products/stock/get` |
 | [Amazon keyword search volume](https://okdata.online/apis/amazon/keywords/volume/list/?src=gh-amazon-api) | Estimated monthly searches on amazon.com for up to 20 keywords in one call: search_index is the monthly search volume of each keyword. | $0.028 a call | `GET /v1/amazon/keywords/volume/list` |
+| [Amazon product ranked keywords](https://okdata.online/apis/amazon/products/keywords/list/?src=gh-amazon-api) | The search keywords one product ranks for on amazon.com, 20 a page: each keyword's estimated monthly searches, where the product appears in its results and whether there as an ad (sponsored) or not (organic), how many results the keyword has and when the position was seen. ext.total_keywords (view=full) says how many keywords the product ranks for in all. amazon.com only. | $0.6 a call | `GET /v1/amazon/list/ranked_keywords` |
+| [Amazon shared keywords of products](https://okdata.online/apis/amazon/keywords/intersections/list/?src=gh-amazon-api) | The search keywords that 2 to 10 products on amazon.com all rank for, up to 100 in one call: each keyword's estimated monthly searches and every product's position for it, organic or sponsored, in the order the products were given. Only each product's 200 highest-volume keywords are compared, so fewer can come back. amazon.com only. | $0.028 a call | `GET /v1/amazon/list/keyword_intersections` |
+| [Amazon seller feedback](https://okdata.online/apis/amazon/sellers/reviews/list/?src=gh-amazon-api) | The feedback buyers left for a third-party seller on amazon.com, newest first, 5 a page and up to 100 in all: stars, text, date and the buyer's name as Amazon shows it, with the seller's reply (ext.seller_reply) and the product's ASIN (ext.asin) where Amazon shows them. product_id is the seller ID. A seller without feedback gives an empty list. amazon.com only. | $0.0035 a call | `GET /v1/amazon/list/seller_reviews` |
+| [Amazon creator storefront](https://okdata.online/apis/amazon/creators/storefront/get/?src=gh-amazon-api) | A creator's storefront on Amazon (amazon.com/shop/<name>): its name, the Top creator label where Amazon shows it (tags), and in ext the idea lists on its first page (title, item count, link), its trending picks (ASIN, price, discount, picture, link) and its curations (title, post count, link). Links come without the creator's tracking tag. | $0.005 a call | `GET /v1/amazon/get/creator_storefront` |
 
 ## Quick start
 
@@ -75,7 +79,7 @@ Then ask in plain words, for example "Amazon product search: portable espresso m
 
 **亚马逊数据 API · 亚马逊商品搜索 · 亚马逊商品详情 · 亚马逊评论采集 · 亚马逊畅销榜。**
 
-okdata 的亚马逊接口示例：9 个接口在线可用，一个 API Key 调用，按次计费（$0.016 起），不用登录平台账号、不用 Cookie。中文文档：https://okdata.online/zh/apis/amazon/?src=gh-amazon-api · 注册：https://okdata.online/zh/signup/?src=gh-amazon-api · 接入 AI（MCP）：https://okdata.online/zh/mcp/?src=gh-amazon-api
+okdata 的亚马逊接口示例：13 个接口在线可用，一个 API Key 调用，按次计费（$0.0035 起），不用登录平台账号、不用 Cookie。中文文档：https://okdata.online/zh/apis/amazon/?src=gh-amazon-api · 注册：https://okdata.online/zh/signup/?src=gh-amazon-api · 接入 AI（MCP）：https://okdata.online/zh/mcp/?src=gh-amazon-api
 
 ## License
 
